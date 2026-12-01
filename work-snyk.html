@@ -10,13 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261120g">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201j">
 <script>try{if(sessionStorage.getItem('segNav')){sessionStorage.removeItem('segNav');document.documentElement.classList.add('seg-nav')}}catch(e){}</script>
 </head>
 <body>
 <header class="site-header" data-active="work"></header>
 
-<main class="wrap">
+<main class="wrap case">
   <div class="page-head work-head">
     <div class="stack" style="gap:28px">
       <h1 class="page-title" data-speed="-0.06" aria-label="Work"><span class="line" aria-hidden="true"><span>Work</span></span></h1>
@@ -30,61 +30,104 @@
     </nav>
   </div>
 
-  <section class="section projects-rows" style="flex-direction:column;gap:48px;padding-bottom:80px">
-    <div class="stack" style="gap:48px">
-      <div class="section" style="border:0;padding:0">
-        <div class="col-label reveal stack" style="gap:20px">
-          <span class="eyebrow">Snyk</span>
-          <h2 class="h2 big">Experience system mapping</h2>
-        </div>
-        <div class="col-main" data-stagger="0.1">
-          <div class="row reveal"><div class="k">Brief</div><p class="v">A sales-led roadmap was storing up product and UX debt, creating friction at renewal. The CPO asked leadership to become more user workflow led.</p></div>
-          <div class="row reveal"><div class="k">Process</div><p class="v">With SMEs and field teams I created an Experience Map of application security: a solution-independent view of what every customer does, plus a target state.</p></div>
-          <div class="row key reveal"><div class="k">Outcome</div><p class="v">The map told the story of how personas interact to secure a system, and helped product teams see the broader impact of their work.</p></div>
-        </div>
+  <section class="section case-intro">
+    <div class="col-label reveal">
+      <div class="case-eyebrow"><span class="eyebrow">Snyk</span><span class="pill">2020 – 2024</span></div>
+      <h2 class="h2 big">Four products<br>into one</h2>
+      <p class="case-summary">Snyk's products had fragmented, and customers who couldn't get set up churned. I mapped the whole system, then rebuilt the experience on one foundation.</p>
+    </div>
+    <div class="col-main" data-stagger="0.08">
+      <div class="row reveal"><div class="k">Role</div><p class="v">Director of Product Design, reporting to the CPO</p></div>
+      <div class="row reveal"><div class="k">Context</div><p class="v">AppSec hyper-growth scale-up: $20M to $300M ARR, 200 to 1500 people in 4 years</p></div>
+      <div class="row reveal"><div class="k">Team</div><p class="v">Scaled design, docs and front-end engineering from 1 to 20+</p></div>
+      <div class="row reveal"><div class="k">The problem</div>
+        <ul class="v bullets">
+          <li>Autonomous teams moved fast, and the UI fragmented across the app, CLI, IDE and Git.</li>
+          <li>Snyk couldn't afford to onboard low-touch customers. They got no setup help and churned quickly.</li>
+          <li>Docs described features, not outcomes.</li>
+          <li>The UI's had many rough edges - Fortune 500 were saying Snyk wasn't ready for enterprise.</li>
+        </ul>
       </div>
-      <figure class="figure reveal">
-        <div class="media"><div class="media-inner"><img src="img/snyk.png" alt="Application security experience map, Snyk"></div></div>
-        <figcaption>Application security experience map, Snyk</figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="section projects-rows" style="flex-direction:column;gap:48px;padding-bottom:80px">
-    <div class="stack" style="gap:48px">
-      <div class="section" style="border:0;padding:0">
-        <div class="col-label reveal stack" style="gap:20px">
-          <span class="eyebrow">Snyk</span>
-          <h2 class="h2 big">Five products<br>into one</h2>
+  <section class="section case-part">
+    <div class="case-head">
+      <div class="col-label reveal">
+        <span class="eyebrow">Part 1 · Strategy</span>
+        <h2 class="h2 big">See the whole system</h2>
+      </div>
+      <div class="col-main" data-stagger="0.08">
+        <div class="row reveal"><div class="k">Problem</div><p class="v">Each team saw one product and one persona. Nobody saw the whole journey. The roadmap was aimed at the buyer (AppSec), but developers decide adoption.</p></div>
+        <div class="row reveal"><div class="k">Approach</div>
+          <ul class="v bullets">
+            <li>Mapped how customers secure a tech stack, from choosing tools to improving the programme.</li>
+            <li>Built the map with SMEs and field teams, independent of any product.</li>
+            <li>Covered every persona and how a change for one affects the others.</li>
+          </ul>
         </div>
-        <div class="col-main" data-stagger="0.1">
-          <div class="row reveal"><div class="k">Problem</div><p class="v">Many products and features shipped over the years, but the web app's IA had changed little since launch. The UI was dated, user workflows disjointed, navigation hard to understand.</p></div>
-          <div class="row reveal"><div class="k">Process</div><p class="v">We used the experience map to create concepts for what Snyk could become in 12 to 18 months, broken down by the three personas and key stages, with Engineering, Product and Field teams.</p></div>
-          <div class="row key reveal"><div class="k">Outcome</div><p class="v">Redesigned the information architecture of the app to support specific workflows. Shipped a new design system. Brought to life a vision of the product, shaped roadmaps.</p></div>
+        <div class="row key reveal"><div class="k">Result</div>
+          <ul class="v bullets">
+            <li>Product and engineering shared one view of the domain and its users.</li>
+            <li>It showed Snyk had neglected the developer, the end user.</li>
+            <li>R&amp;D reorganised around the end user, with a dedicated team for developer experience.</li>
+          </ul>
         </div>
       </div>
-      <figure class="figure reveal">
-        <img class="shot-img" src="img/snyk-web.png" alt="Redesigned Snyk web app, cloud issues view">
-        <figcaption>Redesigned Snyk web app, cloud issues view</figcaption>
-      </figure>
-    </div>
-  </section>
-  <section class="section projects-rows" style="flex-direction:column;gap:48px;padding-bottom:80px">
-    <div class="col-label reveal stack" style="gap:20px;position:static">
-      <span class="eyebrow">Snyk</span>
-      <h2 class="h2 big">Legacy app</h2>
-    </div>
-    <div class="snyk-legacy reveal" role="img" aria-label="Snyk legacy web app, projects list">
-      <div class="sl-base"></div><div class="sl-crop sl-crop-a"></div><div class="sl-crop sl-crop-b"></div>
     </div>
     <figure class="figure reveal">
-      <div class="snyk-legacy-2" role="img" aria-label="Snyk legacy web app, issues filters"></div>
+      <div class="media" style="border-radius:4px;background:var(--blue)"><div class="media-inner"><img src="img/snyk.png" alt="Application security experience map, Snyk"></div></div>
+      <figcaption>Application security experience map, Snyk</figcaption>
+    </figure>
+  </section>
+
+  <section class="section case-part">
+    <div class="case-head">
+      <div class="col-label reveal">
+        <span class="eyebrow">Part 2 · Execution</span>
+        <h2 class="h2 big">Make it<br>one experience</h2>
+      </div>
+      <div class="col-main" data-stagger="0.08">
+        <div class="row reveal"><div class="k">Problem</div><p class="v">The products shared the same but showed it differently. A container scan can return 10,000 issues, while a SAST scan might return one. Users wanted one view that fit their job.</p></div>
+        <div class="row reveal"><div class="k">Approach</div>
+          <ul class="v bullets">
+            <li>Redesigned the IA around how people think about their data and intent.</li>
+            <li>Built a design system from scratch, so every product shared one common UI.</li>
+            <li>Fixed usability problems across the web app, CLI and IDE.</li>
+            <li>Rewrote the docs around outcomes, such as getting started on GitHub and Node, or building a security programme.</li>
+          </ul>
+        </div>
+        <div class="row key reveal"><div class="k">Result</div>
+          <ul class="v bullets">
+            <li>A single design system and IA replaced the fragmented UI.</li>
+            <li>Self-serve customers got the setup help we couldn't deliver by hand.</li>
+            <li>Field teams came to see the docs as an asset.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <figure class="figure reveal">
+      <div class="legacy-row">
+        <div class="snyk-legacy" role="img" aria-label="Snyk legacy web app, projects list">
+          <div class="sl-base"></div><div class="sl-crop sl-crop-a"></div><div class="sl-crop sl-crop-b"></div>
+        </div>
+        <div class="snyk-legacy-2" role="img" aria-label="Snyk legacy web app, issues filters"></div>
+      </div>
       <figcaption>Legacy web app</figcaption>
     </figure>
+    <figure class="figure reveal">
+      <div class="cover-shot case-shadow"><img src="img/snyk-web.png" alt="Redesigned Snyk web app, cloud issues view"></div>
+      <figcaption>Redesigned Snyk web app, cloud issues view</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-closing reveal">
+    <div class="k">On measurement</div>
+    <p>Securing a tech stack isn't a linear journey, so impact is hard to measure. We used qualitative evidence to find the problems and same qualitative approach to test we had designed them out.</p>
   </section>
 </main>
 
 <footer class="site-footer"></footer>
-<script src="assets/js/site.js?v=20261120g"></script>
+<script src="assets/js/site.js?v=20261201j"></script>
 </body>
 </html>

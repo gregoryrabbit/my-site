@@ -10,13 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261120g">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201j">
 <script>try{if(sessionStorage.getItem('segNav')){sessionStorage.removeItem('segNav');document.documentElement.classList.add('seg-nav')}}catch(e){}</script>
 </head>
 <body>
 <header class="site-header" data-active="work"></header>
 
-<main class="wrap">
+<main class="wrap case">
   <div class="page-head work-head">
     <div class="stack" style="gap:28px">
       <h1 class="page-title" data-speed="-0.06" aria-label="Work"><span class="line" aria-hidden="true"><span>Work</span></span></h1>
@@ -30,43 +30,88 @@
     </nav>
   </div>
 
-  <section class="section projects-rows" style="flex-direction:column;gap:48px;padding-bottom:80px">
-    <div class="stack" style="gap:48px">
-      <div class="section" style="border:0;padding:0">
-        <div class="col-label reveal stack" style="gap:20px">
-          <span class="eyebrow">PVcase</span>
-          <h2 class="h2 big">Silos to connected platform</h2>
-        </div>
-        <div class="col-main" data-stagger="0.1">
-          <div class="row reveal"><div class="k">Context</div><p class="v">Today PVcase has four siloed point solutions. Finish the work in one and the hand-off is a PDF, data and user insights are lost. The flagship product has saturated its TAM. We need to connect the point solutions into a platform, leverage existing users for more 0-1 bets.</p></div>
-          <div class="row reveal"><div class="k">Challenge</div><p class="v">First to create a data model that works across siting, developing and operating a utility PV plant that matches the mental model of many personas.</p></div>
-          <div class="row key reveal"><div class="k">Process</div><p class="v">Primary research across different personas, mapping the domain. Creating an object model abstraction, workflows and then UI.</p></div>
-        </div>
+  <section class="section case-intro">
+    <div class="col-label reveal">
+      <div class="case-eyebrow"><span class="eyebrow">PVcase</span><span class="pill now">2024 – now</span></div>
+      <h2 class="h2 big">Four silos into<br>one platform</h2>
+      <p class="case-summary">One product earned the revenue, and its market was saturated. I mapped how a solar project really runs, then built a user-centred data model as the foundation for a platform to launch new products.</p>
+    </div>
+    <div class="col-main" data-stagger="0.08">
+      <div class="row reveal"><div class="k">Role</div><p class="v">Head of Product Design, reporting to the CPO</p></div>
+      <div class="row reveal"><div class="k">Context</div><p class="v">Solar design and development software, $40M ARR, scaling after $100M Series B</p></div>
+      <div class="row reveal"><div class="k">Team</div><p class="v">Reshaping 12 designers from siloed ICs into one platform experience team</p></div>
+      <div class="row reveal"><div class="k">The problem</div>
+        <ul class="v bullets">
+          <li>One flagship CAD tool for utility-scale solar earned the revenue, and its market was saturated.</li>
+          <li>Four products were completely siloed. They didn't share a data model, let alone a web platform.</li>
+          <li>Work moved between them as PDFs, CSVs and copy-paste, and data was lost along the way.</li>
+          <li>There was no common place to store, manage and change-control designs over the 2-7 years it takes to build a solar park.</li>
+        </ul>
       </div>
-      <figure class="figure reveal">
-        <div class="pv-placeholder"><p>Latest app design to be shipped Q1 2027not yet shipped.<br>Not shareable here.</p></div>
-        <figcaption>PVcase Prospect: campaign portfolio view</figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="section projects-rows" style="flex-direction:column;gap:48px;padding-bottom:80px">
-    <div class="stack" style="gap:48px">
-      <div class="section" style="border:0;padding:0">
-        <div class="col-label reveal stack" style="gap:20px">
-          <span class="eyebrow">PVcase</span>
-          <h2 class="h2 big">Legacy app</h2>
+  <section class="section case-part">
+    <div class="case-head">
+      <div class="col-label reveal">
+        <span class="eyebrow">Part 1 · Strategy</span>
+        <h2 class="h2 big">See the whole domain</h2>
+      </div>
+      <div class="col-main" data-stagger="0.08">
+        <div class="row reveal"><div class="k">Problem</div><p class="v">Each product served one niche step. Nobody had mapped the wider domain of solar development, or the people and problems next to it.</p></div>
+        <div class="row reveal"><div class="k">Approach</div>
+          <ul class="v bullets">
+            <li>Ran a solution-independent research programme across personas.</li>
+            <li>Mapped a solar project from commercial opportunity to commissioning and generating power, across programmes of work and stakeholders.</li>
+            <li>Looked beyond what PVcase's products do, to how the whole industry builds a solar park.</li>
+          </ul>
+        </div>
+        <div class="row key reveal"><div class="k">Result</div>
+          <ul class="v bullets">
+            <li>It showed adjacent personas and problems the platform could serve.</li>
+            <li>It identified financial modelling as the next major feature direction.</li>
+          </ul>
         </div>
       </div>
-      <figure class="figure reveal">
-        <div class="pv-legacy"><img src="img/pvcase-legacy.png" alt="PVcase legacy web app"></div>
-        <figcaption>Legacy web app</figcaption>
-      </figure>
     </div>
+  </section>
+
+  <section class="section case-part">
+    <div class="case-head">
+      <div class="col-label reveal">
+        <span class="eyebrow">Part 2 · Foundation</span>
+        <h2 class="h2 big">Model the data the way users think</h2>
+      </div>
+      <div class="col-main" data-stagger="0.08">
+        <div class="row reveal"><div class="k">Problem</div><p class="v">To connect the products, the platform needed one model of the data. Users think about a project as it changes over years, not as a set of tools.</p></div>
+        <div class="row reveal"><div class="k">Approach</div>
+          <ul class="v bullets">
+            <li>Used object-oriented UX to build a user-centred object model from the research.</li>
+            <li>Captured how people understand all the data on a project over 2-7 years.</li>
+            <li>Made the model the foundation for the platform's UX and UI.</li>
+          </ul>
+        </div>
+        <div class="row key reveal"><div class="k">Result</div>
+          <ul class="v bullets">
+            <li>Designed so existing tools share data and links in one ecosystem instead of PDFs, with no data loss.</li>
+            <li>New 0-1 products can launch on the platform for adjacent personas and problems.</li>
+            <li>The platform launches in early 2027.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <figure class="figure reveal">
+      <div class="pv-legacy"><img src="img/pvcase-legacy.png" alt="PVcase legacy web app"></div>
+      <figcaption>Legacy web app</figcaption>
+    </figure>
+    <figure class="figure reveal">
+      <div class="pv-placeholder"><p>Latest app design to be shipped Q1 2027not yet shipped.<br>Not shareable here.</p></div>
+      <figcaption>PVcase Prospect: campaign portfolio view</figcaption>
+    </figure>
   </section>
 </main>
 
 <footer class="site-footer"></footer>
-<script src="assets/js/site.js?v=20261120g"></script>
+<script src="assets/js/site.js?v=20261201j"></script>
 </body>
 </html>

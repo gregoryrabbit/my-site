@@ -1,4 +1,4 @@
-/* Shared chrome (nav + footer), scroll progress, reveal-on-scroll and parallax. */
+/* Shared chrome (nav + footer), reveal-on-scroll and parallax. */
 (function () {
   'use strict';
 
@@ -7,6 +7,8 @@
   /* ---------- Nav + footer ---------- */
   var arrowSvg = '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14h18M15 6l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   window.ARROW = arrowSvg;
+  /* Favicon mark: three discs that multiply to cobalt (Paper nav "Brand"). */
+  var logoSvg = '<svg viewBox="0 0 32 32" aria-hidden="true"><g style="isolation:isolate"><circle cx="13" cy="18" r="10.5" fill="#4CC7FA" style="mix-blend-mode:multiply"/><circle cx="19" cy="19" r="10.5" fill="#B875F5" style="mix-blend-mode:multiply"/><circle cx="18" cy="13" r="10.5" fill="#A2B2EE" style="mix-blend-mode:multiply"/></g></svg>';
 
   var header = document.querySelector('.site-header');
   if (header) {
@@ -22,7 +24,38 @@
     var links = items.map(function (l) {
       return '<a class="nav-link" data-key="' + l[0] + '" data-label="' + l[1] + '" href="' + l[2] + '"' + (active === l[0] ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
     }).join('');
-    header.innerHTML = '<div class="wrap"><nav class="nav"><a class="logo" href="index.html">Paul Coombs</a><div class="nav-links">' + links + '</div></nav></div>';
+    /* Header height between pages. The homepage header is tall at the top and compact once
+       scrolled; work and Approach pages are always compact. Remember the height on leaving,
+       open the next page at that height, then let the padding transition ease it.
+       The class goes on before the nav exists, so its first style is already the old height. */
+    var isTall = function () { return home && !location.hash && (window.scrollY || 0) <= 24; };
+    var fromH = null;
+    try { fromH = sessionStorage.getItem('navH'); sessionStorage.removeItem('navH'); } catch (e) {}
+    var nowH = isTall() ? 'tall' : 'compact';
+    if (fromH && fromH !== nowH && !reduce) {
+      header.classList.add('from-' + fromH);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { header.classList.remove('from-' + fromH); });
+      });
+    }
+    header.innerHTML = '<div class="wrap"><nav class="nav"><a class="logo rest" href="index.html">' + logoSvg + 'Paul Coombs</a><div class="nav-links">' + links + '</div></nav></div>';
+
+    /* After clicking the logo the pointer is still over it when the new page loads, so it
+       would open in its hover state. Hold it at rest until the pointer leaves the logo. */
+    var logo = header.querySelector('.logo');
+    var wake = function (e) {
+      if (e.type === 'pointermove' && logo.contains(e.target)) return;
+      logo.classList.remove('rest');
+      logo.removeEventListener('pointerleave', wake);
+      document.removeEventListener('pointermove', wake);
+    };
+    logo.addEventListener('pointerleave', wake);
+    document.addEventListener('pointermove', wake, { passive: true });
+
+    window.addEventListener('pagehide', function () {
+      var h = home && !header.classList.contains('scrolled') && (window.scrollY || 0) <= 24 ? 'tall' : 'compact';
+      try { sessionStorage.setItem('navH', h); } catch (e) {}
+    });
   }
 
   var footer = document.querySelector('.site-footer');
@@ -101,11 +134,6 @@
     setCurrent();
   }
 
-  /* ---------- Scroll progress bar ---------- */
-  var bar = document.createElement('div');
-  bar.id = 'progress';
-  document.body.appendChild(bar);
-
   /* ---------- Reveal on scroll ---------- */
   var revealEls = document.querySelectorAll('.reveal');
   document.querySelectorAll('[data-stagger]').forEach(function (group) {
@@ -137,7 +165,6 @@
     var vh = window.innerHeight;
     var doc = document.documentElement;
 
-    bar.style.transform = 'scaleX(' + (y / Math.max(1, doc.scrollHeight - vh)) + ')';
     if (header) header.classList.toggle('scrolled', y > 24);
     if (reduce) return;
 
