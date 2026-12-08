@@ -170,12 +170,12 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 /* Snyk legacy: base screen with two crops of a second screenshot over its top bar (Paper 2YI). */
 .snyk-legacy { position: relative; width: 100%; max-width: 824px; aspect-ratio: 824 / 561; border-radius: 3px; overflow: hidden; box-shadow: 0 2px 3px rgba(0, 0, 0, .2); }
 .snyk-legacy > div { position: absolute; background-repeat: no-repeat; }
-.sl-base { inset: 0; background: url(../../img/snyk-legacy-1.png) 50% 100% / cover; }
-.sl-crop { top: 0; height: 11.05%; background-image: url(../../img/snyk-legacy-2.png); }
+.sl-base { inset: 0; background: url(../../img/snyk-legacy-1.jpg) 50% 100% / cover; }
+.sl-crop { top: 0; height: 11.05%; background-image: url(../../img/snyk-legacy-2.jpg); }
 .sl-crop-a { left: 77.31%; width: 22.69%; background-size: 475.668%; background-position: 80% 14.622%; }
 .sl-crop-b { left: 0; width: 99.64%; background-size: 108.343%; background-position: 51.095% 14.622%; }
 .snyk-legacy-2 { width: 100%; max-width: 824px; aspect-ratio: 824 / 439; border-radius: 3px; border: .5px solid #D9D9D9; box-shadow: 0 2px 3px rgba(0, 0, 0, .2);
-  background: url(../../img/snyk-legacy-2.png) no-repeat 50% 62.46% / 107.97% 125.38%; background-origin: border-box; }
+  background: url(../../img/snyk-legacy-2.jpg) no-repeat 50% 62.46% / 107.97% 125.38%; background-origin: border-box; }
 /* PVcase: unreleased design placeholder and legacy crop (Paper 3IO, 30Y). */
 .pv-placeholder { width: 100%; max-width: 720px; aspect-ratio: 720 / 450; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 3px rgba(0, 0, 0, .2); }
 .pv-placeholder p { margin: 0; width: 616px; max-width: 90%; text-align: center; font-size: 14px; line-height: 29px; }

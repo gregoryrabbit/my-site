@@ -38,7 +38,7 @@ Nav is Work, About, Approach, Contact (injected by `site.js`). From other pages,
 
 ## Gotchas
 
-- Preview server: `.claude/launch.json` config `portfolio-site` (port 5173). The app sometimes stops it; restart with `preview_start` or the python command in the README.
+- Preview server: `.claude/launch.json` config `portfolio-site` (port 5173). The app sometimes stops it; restart with `preview_start` or the python command in the README. Its `--directory` is the absolute path `/Users/paul/git/my-site/site`. The relative `site` once served 404s after a shell `cd` moved the session into `site/` (2026-12-08). Don't `cd` into subfolders; use absolute paths. The repo was called `portfolio-website-v1` on the user's previous Mac and is `my-site` here.
 - Every page links `site.css` and `site.js` with a `?v=` tag. Bump it on all five pages after any CSS or JS change, or the user's own browser shows stale styles (it happened on 2026-11-20 with the card numbers).
 - The browser pane caches CSS and JS. After edits, run `fetch(url, {cache: 'reload'})` for the CSS, JS and HTML, then `location.reload()`. Screenshots taken right after load can show the hero mid-animation; wait or re-take.
 - Smooth scrolling and animations may not run while the pane is hidden. Use `scrollIntoView` with `scroll-behavior: auto` to test anchors.
