@@ -311,6 +311,8 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 
 /* ---------- About ---------- */
 .exp { display: flex; flex-direction: column; gap: 48px; }
+.exp-section { flex-direction: column; padding-bottom: 96px; }
+.p-title { margin: 0; font-weight: 700; font-size: 20px; line-height: 24px; }
 .exp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
 .exp-col { display: flex; flex-direction: column; gap: 24px; }
 .exp-head { display: flex; align-items: center; justify-content: space-between; }
@@ -418,6 +420,112 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
   #work, #about, #approach, #contact { margin-top: 40px; }
   #contact { margin-bottom: 80px; }
   :root { --nav-h: 69px; }
+}
+
+/* ---------- Mobile menu (Paper "Website / Homepage / Mobile" + "Menu open") ----------
+   The menu button only shows on phones. The sheet drops from under the header and stops
+   short, so the mask always shows near the thumb; tapping it closes the menu. */
+.menu-btn, .menu-sheet, .menu-mask { display: none; }
+
+/* ---------- Phone (Paper "Website / Homepage / Mobile", 390px) ---------- */
+@media (max-width: 640px) {
+  /* Header: one fixed height on every page (20px padding, 32px button, 1px rule). */
+  :root, body:has(.site-header[class]) { --nav-h: 73px; }
+  .site-header .nav, .site-header.scrolled .nav, .site-header:not([data-active=""]) .nav,
+  .site-header.from-compact .nav, .site-header.from-tall .nav { padding-block: 20px; }
+  .logo { font-size: 18px; line-height: 22px; gap: 8px; }
+  .logo svg { width: 22px; height: 22px; }
+  .nav-links { display: none; }
+  [id] { scroll-margin-top: var(--nav-h); }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 0 6px 12px;
+    border: 0; background: none; font: inherit; font-weight: 500; font-size: 16px; line-height: 20px;
+    color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .menu-btn svg { width: 20px; height: 20px; }
+  .menu-btn .i-close, .menu-open .menu-btn .i-menu { display: none; }
+  .menu-open .menu-btn .i-close { display: block; }
+  .site-header.menu-open { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  .menu-mask {
+    display: block; position: fixed; inset: 0; z-index: 38; background: rgba(221, 221, 221, .75);
+    opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s .3s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-sheet {
+    display: block; position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 39;
+    background: var(--bg); padding: 8px var(--pad) 16px;
+    opacity: 0; visibility: hidden; transform: translateY(-12px);
+    transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s .4s;
+  }
+  html.menu-open { overflow: hidden; }
+  html.menu-open .menu-mask { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
+  html.menu-open .menu-sheet { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease), transform .4s var(--ease); }
+  .menu-link {
+    display: flex; align-items: center; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-link:last-child { border-bottom: 0; }
+  .menu-link .num { width: 28px; flex-shrink: 0; font-size: 12px; }
+  .menu-link .t { font-weight: 300; font-size: 40px; line-height: 44px; letter-spacing: -.03em; transition: color .2s; }
+  .menu-link:active .t { color: var(--blue); }
+
+  /* Hero */
+  .hero { padding-top: 56px; padding-bottom: 64px; gap: 20px; }
+  .hero .eyebrow { font-size: 12px; }
+  .hero h1 { font-size: clamp(38px, 11.8vw, 46px); line-height: 1.04; letter-spacing: -.03em; }
+  .hero .blurb { font-size: 18px; line-height: 28px; padding-top: 8px; }
+
+  /* Sections: no spacers on phones; each section is rule, 40px, heading, content, 64px. */
+  #work, #about, #approach, #contact { margin-top: 0; }
+  #contact { margin-bottom: 0; }
+  .home-section, #about, .exp-section, #contact { padding-top: 40px; padding-bottom: 64px; }
+  #contact { padding-bottom: 80px; }
+  .h2 { font-size: 40px; line-height: 44px; }
+  .home-section .heading { margin-bottom: 40px; }
+
+  /* Work cards */
+  .cards { gap: 48px; }
+  .card .media { height: 200px; }
+  .card .meta { padding-top: 16px; gap: 10px; }
+  .card .eyebrow { font-size: 12px; }
+  .card h3 { font-size: 28px; line-height: 34px; }
+  .card p { margin-top: 16px; }
+
+  /* About */
+  #about .col-main { gap: 24px; }
+  #about .p-item { padding-bottom: 24px; gap: 6px; }
+  .p-title { font-size: 18px; line-height: 22px; }
+  #about .body, #contact .body { font-size: 17px; line-height: 26px; }
+
+  /* Experience */
+  .exp-section { gap: 32px; }
+  .exp-cols { gap: 48px; }
+  .exp-col { gap: 18px; }
+  .exp-head h3 { font-size: 30px; line-height: 36px; }
+  .exp-item { font-size: 16px; line-height: 24px; padding-bottom: 16px; }
+
+  /* Approach: no hover on touch, so the arrow is always shown, as a plain blue arrow. */
+  #approach .home-split { gap: 16px; }
+  .topic { gap: 16px; padding-block: 18px; }
+  .topic .num { width: 28px; font-size: 12px; }
+  .topic .t { font-size: 24px; line-height: 30px; }
+  .topic .arrow-btn { --size: 20px; opacity: 1; transform: none; background: none; border: 0; }
+  .topic .arrow-btn svg { width: 100%; height: 100%; }
+
+  /* Contact: list of three rows between periwinkle rules. */
+  .contact .pitch { gap: 6px; }
+  .contact .pitch p { font-size: 17px; line-height: 26px; }
+  .contact .col-main { gap: 0; border-top: 1px solid var(--line); }
+  .contact .p-item { padding-block: 20px; gap: 0; }
+  .contact .p-item:last-child { padding-bottom: 0; }
+  .copy-icon { width: 28px; height: 28px; }
+  .copy-icon svg { width: 18px; height: 18px; }
+  .dl-link svg { width: 22px; height: 22px; }
+
+  /* Footer */
+  .footer { gap: 16px; padding-top: 32px; padding-bottom: 40px; }
+  .footer .links { flex-direction: column; gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

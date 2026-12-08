@@ -38,7 +38,38 @@
         requestAnimationFrame(function () { header.classList.remove('from-' + fromH); });
       });
     }
-    header.innerHTML = '<div class="wrap"><nav class="nav"><a class="logo rest" href="index.html">' + logoSvg + 'Paul Coombs</a><div class="nav-links">' + links + '</div></nav></div>';
+    var menuBtn = '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">' +
+      '<span class="menu-label">Menu</span>' +
+      '<svg class="i-menu" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+      '<svg class="i-close" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
+    header.innerHTML = '<div class="wrap"><nav class="nav"><a class="logo rest" href="index.html">' + logoSvg + 'Paul Coombs</a><div class="nav-links">' + links + '</div>' + menuBtn + '</nav></div>';
+
+    /* Phone menu: a sheet under the header and a mask over the page. The sheet stops short,
+       so the mask is always there near the thumb; tapping it closes the menu. */
+    var sheet = document.createElement('nav');
+    sheet.className = 'menu-sheet';
+    sheet.id = 'menu-sheet';
+    sheet.setAttribute('aria-label', 'Menu');
+    sheet.innerHTML = items.map(function (l, i) {
+      return '<a class="menu-link" href="' + l[2] + '"><span class="num">0' + (i + 1) + '</span><span class="t">' + l[1] + '</span></a>';
+    }).join('');
+    var mask = document.createElement('div');
+    mask.className = 'menu-mask';
+    mask.setAttribute('aria-hidden', 'true');
+    header.after(mask, sheet);
+    var btn = header.querySelector('.menu-btn');
+    var label = btn.querySelector('.menu-label');
+    var setMenu = function (open) {
+      document.documentElement.classList.toggle('menu-open', open);
+      header.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      label.textContent = open ? 'Close' : 'Menu';
+    };
+    btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+    mask.addEventListener('click', function () { setMenu(false); });
+    sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.matchMedia('(max-width: 640px)').addEventListener('change', function (m) { if (!m.matches) setMenu(false); });
 
     /* After clicking the logo the pointer is still over it when the new page loads, so it
        would open in its hover state. Hold it at rest until the pointer leaves the logo. */
