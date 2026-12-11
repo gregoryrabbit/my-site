@@ -358,25 +358,25 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 /* Email: address and copy icon are one hit area. Hovering either turns both blue
    (the icon has no hover of its own); clicking anywhere copies. */
 .copy-link {
-  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  position: relative; display: inline-flex; align-items: center; gap: 1.5px;
   padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer;
   transition: color .2s;
 }
 .copy-icon {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: 32px; height: 32px; border-radius: 50%;
+  width: 32px; height: 32px; margin-left: -6px; border-radius: 50%;
   transition: background .25s, transform .3s var(--spring);
 }
 .copy-icon svg { width: 20px; height: 20px; }
 .copy-link:hover, .copy-link.copied { color: var(--blue); }
 .copy-link:active .copy-icon { transform: scale(.85); }
 .copy-tip {
-  position: absolute; right: 16px; bottom: calc(100% + 6px); transform: translate(50%, 4px);
+  position: absolute; left: 10px; bottom: calc(100% + 6px); transform: translate(-50%, 4px);
   background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; line-height: 1;
   padding: 6px 9px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none;
   transition: opacity .2s, transform .25s var(--ease);
 }
-.copy-link.copied .copy-tip { opacity: 1; transform: translate(50%, 0); }
+.copy-link.copied .copy-tip { opacity: 1; transform: translate(-50%, 0); }
 /* All three Contact links use the footer link hover: text turns blue and a 1px
    underline draws in from the left, on the text only. */
 .copy-text, .u-link, .dl-link .u-text { position: relative; transition: color .2s; }
@@ -386,9 +386,15 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 }
 .copy-link:hover .copy-text::after, .u-link:hover::after, .dl-link:hover .u-text::after { transform: scaleX(1); }
 .u-link:hover, .dl-link:hover { color: var(--blue); }
-.dl-link { display: inline-flex; align-items: center; gap: 8px; }
+/* Icons lead the text, flush with the column edge (Paper, 2026-12-11). Gaps are optical:
+   each icon ends at a different inset inside its box, so these give the same ~10px
+   visible gap to the text (copy 1.5px + its 32px circle, pulled left 6px so the glyph
+   is flush; LinkedIn arrow 4px; download 6px). */
+.dl-link { display: inline-flex; align-items: center; gap: 6px; }
+.dl-link.ext { gap: 4px; }
 .dl-link svg { width: 24px; height: 24px; transition: transform .35s var(--spring); }
 .dl-link:hover svg { transform: translateY(2px); }
+.dl-link.ext:hover svg { transform: translate(2px, -2px); }
 
 /* ---------- Footer ---------- */
 .site-footer .wrap { padding-block: 0; }
@@ -539,9 +545,12 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
   .contact .col-main { gap: 0; border-top: 1px solid var(--line); }
   .contact .p-item { padding-block: 20px; gap: 0; }
   .contact .p-item:last-child { padding-bottom: 0; }
-  .copy-icon { width: 28px; height: 28px; }
+  .copy-link { gap: 3px; }
+  .copy-icon { width: 28px; height: 28px; margin-left: -5px; }
   .copy-icon svg { width: 18px; height: 18px; }
   .dl-link svg { width: 22px; height: 22px; }
+  .dl-link { gap: 7px; }
+  .dl-link.ext { gap: 5px; }
 
   /* Footer */
   .footer { gap: 16px; padding-top: 32px; padding-bottom: 40px; }
