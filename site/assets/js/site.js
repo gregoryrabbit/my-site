@@ -93,7 +93,7 @@
   var footer = document.querySelector('.site-footer');
   if (footer) {
     footer.innerHTML = '<div class="wrap"><div class="footer"><span class="name">Paul Coombs</span><div class="links">' +
-      '<a href="mailto:paul.coombs@gmail.com">paul.coombs@gmail.com</a>' +
+      '<button class="foot-copy" type="button" data-copy="paul.coombs@gmail.com" aria-label="Copy email address paul.coombs@gmail.com">paul.coombs@gmail.com<span class="copy-tip" role="status" aria-live="polite">Copied</span></button>' +
       '<a href="https://www.linkedin.com/in/paulcoombs" target="_blank" rel="noopener">linkedin.com/in/paulcoombs</a></div></div></div>';
   }
 

@@ -380,7 +380,7 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
   padding: 6px 9px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none;
   transition: opacity .2s, transform .25s var(--ease);
 }
-.copy-link.copied .copy-tip { opacity: 1; transform: translate(-50%, 0); }
+.copy-link.copied .copy-tip, .foot-copy.copied .copy-tip { opacity: 1; transform: translate(-50%, 0); }
 /* All three Contact links use the footer link hover: text turns blue and a 1px
    underline draws in from the left, on the text only. */
 .copy-text, .u-link, .dl-link .u-text { position: relative; transition: color .2s; }
@@ -409,11 +409,14 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 }
 .footer .name { color: var(--muted); }
 .footer .links { display: flex; gap: 40px; flex-wrap: wrap; }
-.footer a { font-weight: 500; position: relative; transition: color .2s, transform .2s var(--ease); }
-.footer a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s var(--ease); }
-.footer a:hover { color: var(--blue); }
-.footer a:hover::after { transform: scaleX(1); }
-.footer a:active { transform: scale(.95); }
+.footer .foot-copy { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+.footer a, .footer .foot-copy { font-weight: 500; position: relative; transition: color .2s, transform .2s var(--ease); }
+.footer a::after, .footer .foot-copy::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s var(--ease); }
+.footer a:hover, .footer .foot-copy:hover, .footer .foot-copy.copied { color: var(--blue); }
+.footer a:hover::after, .footer .foot-copy:hover::after { transform: scaleX(1); }
+.footer a:active, .footer .foot-copy:active { transform: scale(.95); }
+/* Footer email copies the address (no mailto); the tip sits centred above it. */
+.footer .foot-copy .copy-tip { left: 50%; right: auto; }
 
 /* ---------- Reveal on scroll ---------- */
 .reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
