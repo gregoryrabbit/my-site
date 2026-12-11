@@ -14,10 +14,11 @@
   if (header) {
     var active = header.getAttribute('data-active');
     var home = active === '';
-    /* Home: in-page anchors with scroll-spy. Other pages: Work, About and Contact go to the homepage sections; Approach is its own page. */
+    /* Home: in-page anchors with scroll-spy. Other pages: Work, About, Experience and Contact go to the homepage sections; Approach is its own page. */
     var items = [
       ['work', 'Work', home ? '#work' : 'index.html#work'],
       ['about', 'About', home ? '#about' : 'index.html#about'],
+      ['experience', 'Experience', home ? '#experience' : 'index.html#experience'],
       ['approach', 'Approach', home ? '#approach' : 'approach.html'],
       ['contact', 'Contact', home ? '#contact' : 'index.html#contact']
     ];
@@ -149,7 +150,7 @@
   if (header && header.getAttribute('data-active') === '') {
     var navLinks = {};
     header.querySelectorAll('.nav-link').forEach(function (a) { navLinks[a.getAttribute('data-key')] = a; });
-    var spyIds = ['work', 'about', 'approach', 'contact'];
+    var spyIds = ['work', 'about', 'experience', 'approach', 'contact'];
     var spyEls = spyIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var setCurrent = function () {
       var line = window.innerHeight * 0.35, cur = null;

@@ -212,6 +212,19 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 .case-closing .k { width: 520px; flex-shrink: 0; padding-top: 5px; font-weight: 500; font-size: 13px; letter-spacing: .08em; line-height: 16px; text-transform: uppercase; color: var(--muted); }
 .case-closing p { flex: 1 1 0; margin: 0; font-weight: 300; font-size: 28px; line-height: 38px; letter-spacing: -.01em; }
 
+/* Previous / next case study, above the footer (Paper "Case study nav"). Linear: Snyk, IG, PVcase. */
+.case-nav { border-top: 1px solid var(--line); display: flex; gap: 48px; padding: 48px 0 96px; }
+.cn-link { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.cn-link.next { align-items: flex-end; }
+.cn-link .k { font-weight: 500; font-size: 13px; letter-spacing: .08em; line-height: 16px; text-transform: uppercase; color: var(--muted); }
+.cn-row { display: flex; align-items: center; gap: 16px; }
+.cn-row .num { font-weight: 500; font-size: 13px; letter-spacing: .08em; line-height: 16px; color: var(--blue); }
+.cn-row .t { font-weight: 300; font-size: 48px; line-height: 56px; letter-spacing: -.03em; transition: color .2s; }
+.cn-row svg { width: 32px; height: 32px; flex-shrink: 0; color: var(--blue); transition: transform .4s var(--ease); }
+.cn-link:hover .t { color: var(--blue); }
+.cn-link.prev:hover svg { transform: translateX(-6px); }
+.cn-link.next:hover svg { transform: translateX(6px); }
+
 /* ---------- Cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
 .card { display: block; position: relative; transition: transform .45s var(--ease); }
@@ -245,8 +258,8 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 .home-section { border-top: 1px solid var(--ink); padding-block: 64px 80px; }
 .home-section .heading { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 28px; margin-bottom: 56px; }
 #approach { padding-bottom: 64px; }
-/* Paper puts an 81px spacer above these four homepage sections. */
-#work, #about, #approach, #contact { margin-top: 81px; }
+/* Paper puts an 81px spacer above these five homepage sections. */
+#work, #about, #experience, #approach, #contact { margin-top: 81px; }
 /* Two 81px spacers between Contact and the footer in Paper. */
 #contact { margin-bottom: 162px; }
 .home-split { display: flex; }
@@ -417,7 +430,7 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
   .footer { flex-direction: column; align-items: flex-start; }
   .hero { padding-top: 72px; padding-bottom: 64px; }
   .nav { padding-block: 22px; }
-  #work, #about, #approach, #contact { margin-top: 40px; }
+  #work, #about, #experience, #approach, #contact { margin-top: 40px; }
   #contact { margin-bottom: 80px; }
   :root { --nav-h: 69px; }
 }
@@ -477,7 +490,7 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
   .hero .blurb { font-size: 18px; line-height: 28px; padding-top: 8px; }
 
   /* Sections: no spacers on phones; each section is rule, 40px, heading, content, 64px. */
-  #work, #about, #approach, #contact { margin-top: 0; }
+  #work, #about, #experience, #approach, #contact { margin-top: 0; }
   #contact { margin-bottom: 0; }
   .home-section, #about, .exp-section, #contact { padding-top: 40px; padding-bottom: 64px; }
   #contact { padding-bottom: 80px; }
@@ -497,6 +510,13 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
   #about .p-item { padding-bottom: 24px; gap: 6px; }
   .p-title { font-size: 18px; line-height: 22px; }
   #about .body, #contact .body { font-size: 17px; line-height: 26px; }
+
+  /* Case study nav: stack, smaller titles. */
+  .case-nav { flex-direction: column; gap: 32px; padding: 40px 0 64px; }
+  .cn-link { gap: 12px; }
+  .cn-link:empty { display: none; }
+  .cn-row .t { font-size: 30px; line-height: 36px; }
+  .cn-row svg { width: 24px; height: 24px; }
 
   /* Experience */
   .exp-section { gap: 32px; }
