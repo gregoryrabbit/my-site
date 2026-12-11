@@ -136,13 +136,13 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 .outcomes li::before { content: ''; position: absolute; left: 0; top: 11.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
 
 /* ---------- Arrow buttons ----------
-   A white disc with a cobalt outline and arrow, shown on card or topic hover.
+   An off-white (--bg, #FAFAF8) disc with a cobalt outline and arrow, shown on card or topic hover.
    No pressed state (user's call, 2026-12-01). */
 .arrow-btn {
   --size: 48px;
   position: relative; display: inline-grid; place-items: center; flex-shrink: 0;
   width: var(--size); height: var(--size); border-radius: 50%;
-  background: #fff; border: 1.5px solid var(--blue); color: var(--blue);
+  background: var(--bg); border: 1.5px solid var(--blue); color: var(--blue);
 }
 .arrow-btn svg { width: 42%; height: 42%; }
 
@@ -328,7 +328,9 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 .p-title { margin: 0; font-weight: 700; font-size: 20px; line-height: 24px; }
 .exp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
 .exp-col { display: flex; flex-direction: column; gap: 24px; }
+.exp-top { display: flex; flex-direction: column; gap: 4px; }
 .exp-head { display: flex; align-items: center; justify-content: space-between; }
+.exp-title { margin: 0; font-size: 17px; line-height: 26px; color: var(--muted); }
 .exp-head h3 { margin: 0; font-weight: 300; font-size: clamp(30px, 2.5vw, 36px); line-height: 44px; letter-spacing: -.03em; transition: color .25s, transform .4s var(--ease); }
 .exp-col:hover h3 { transform: translateX(4px); }
 .pill { font-weight: 600; font-size: 13px; line-height: 16px; padding: 6px 14px; border-radius: 999px; background: var(--blue-tint); color: var(--blue); white-space: nowrap; }
@@ -355,6 +357,8 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
 /* ---------- Contact ---------- */
 .contact .col-label { top: 110px; }
 .contact .p-item:last-child { border-bottom: 0; padding-bottom: 0; }
+/* Flex, so the inline-flex icon links don't sit on a text baseline and add ~5px per row. */
+.contact .p-item .body { display: flex; }
 /* Email: address and copy icon are one hit area. Hovering either turns both blue
    (the icon has no hover of its own); clicking anywhere copies. */
 .copy-link {
@@ -529,6 +533,8 @@ body:has(.site-header:not([data-active=""])) { --nav-h: 65px; } /* 18px x2 + 28p
   .exp-cols { gap: 48px; }
   .exp-col { gap: 18px; }
   .exp-head h3 { font-size: 30px; line-height: 36px; }
+  .exp-top { gap: 2px; }
+  .exp-title { font-size: 16px; line-height: 24px; }
   .exp-item { font-size: 16px; line-height: 24px; padding-bottom: 16px; }
 
   /* Approach: no hover on touch, so the arrow is always shown, as a plain blue arrow. */
